@@ -297,7 +297,7 @@ const Header = () => {
                 Contact
               </Link>
               <Link
-                to="/shivam-hosiery"
+                to="https://shivam-livid.vercel.app/"
                 onClick={closeMobileMenu}
                 className={`text-white no-underline transition hover:opacity-80 py-2 ${location.pathname === '/shivam-hosiery' ? 'font-bold underline' : ''}`}
               >
