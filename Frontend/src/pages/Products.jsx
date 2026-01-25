@@ -17,26 +17,20 @@ const Products = () => {
   const normalizeCategoryFromURL = (categoryParam) => {
     if (!categoryParam || categoryParam === 'all') return 'all';
 
-    // Convert URL format to display format
-    const categoryMap = {
-      'safety-vests': 'Safety Vests',
-      'safety-jackets': 'Safety Jackets',
-      'coveralls': 'Coveralls'
-    };
-
     // Handle URL encoded spaces (+)
     const decoded = decodeURIComponent(categoryParam).replace(/\+/g, ' ');
 
     // Check if it's already in correct format
-    if (['Safety Vests', 'Safety Jackets', 'Coveralls'].includes(decoded)) {
+    const categoryNames = categories.map((cat) => cat.name);
+    if (categoryNames.includes(decoded)) {
       return decoded;
     }
 
-    // Try to match from categoryMap (case-insensitive)
+    // Try to match from categories (case-insensitive)
     const lowerDecoded = decoded.toLowerCase().replace(/-/g, '-');
-    for (const [key, value] of Object.entries(categoryMap)) {
-      if (key === lowerDecoded || value.toLowerCase() === decoded.toLowerCase()) {
-        return value;
+    for (const category of categories) {
+      if (category.slug === lowerDecoded || category.name.toLowerCase() === decoded.toLowerCase()) {
+        return category.name;
       }
     }
 
@@ -283,7 +277,7 @@ const Products = () => {
                     <div className="h-72 bg-gray-200 flex items-center justify-center relative group">
                       <Link to={`/products/${product._id || product.id}`} className="absolute inset-0 z-0 ">
                         {product.images && product.images.length > 0 ? (
-                          <img src={product.images[0]} alt={product.name} className="w-full h-full object-fit product-image-zoom transition-transform duration-500" />
+                          <img src={product.images[0]} alt={product.name} className="w-full h-full object-contain product-image-zoom transition-transform duration-500" />
                         ) : (
                           <span className="text-gray-500">{product.name} Image</span>
                         )}

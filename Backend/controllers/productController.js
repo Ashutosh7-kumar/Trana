@@ -22,7 +22,8 @@ const normalizeCategory = (category) => {
 
   // Check if it's already in the correct format
   const validCategories = ['Safety Vests', 'Safety Jackets', 'Coveralls'];
-  if (validCategories.includes(category)) {
+  const validCategoryNames = validCategories.map((cat) => cat.name);
+  if (validCategoryNames.includes(category)) {
     return category;
   }
 

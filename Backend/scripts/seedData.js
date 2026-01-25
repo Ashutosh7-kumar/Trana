@@ -11,6 +11,7 @@ const Wishlist = require('../models/Wishlist');
 const Notification = require('../models/Notification');
 const Contact = require('../models/Contact');
 const Customization = require('../models/Customization');
+const Category = require('../models/Category');
 
 // Load env vars
 dotenv.config();
@@ -85,12 +86,19 @@ const seedData = async () => {
 
     console.log(`Created ${users.length + 1} users`);
 
+    // Replace hardcoded product categories with dynamic fetching logic
+    const categories = await Category.find({ status: 'active' });
+    const categoryMap = categories.reduce((map, cat) => {
+      map[cat.name] = cat._id;
+      return map;
+    }, {});
+
     // Create Products
     console.log('Creating products...');
     const products = await Product.insertMany([
       {
-        name: 'High Visibility Safety Vest - Class 2',
-        category: 'Safety Vests',
+        name: 'Premium Safety Vest',
+        category: categoryMap['Safety Vests'],
         description: 'Premium quality high-visibility safety vest with reflective strips, designed for maximum visibility in low-light conditions. ANSI/ISEA 107 compliant.',
         features: ['360° reflective strips', 'Breathable fabric', 'Multiple pockets', 'Adjustable straps'],
         price: 450,
@@ -106,7 +114,7 @@ const seedData = async () => {
       },
       {
         name: 'Safety Jacket with Hood',
-        category: 'Safety Jackets',
+        category: categoryMap['Safety Jackets'],
         description: 'Weather-resistant safety jacket with detachable hood and high-visibility reflective tape. Perfect for outdoor work in all weather conditions.',
         features: ['Waterproof', 'Detachable hood', '3M reflective tape', 'Insulated'],
         price: 1200,
@@ -122,7 +130,7 @@ const seedData = async () => {
       },
       {
         name: 'Industrial Coverall - Full Body',
-        category: 'Coveralls',
+        category: categoryMap['Coveralls'],
         description: 'Heavy-duty full-body coverall with reflective strips for industrial and construction work. Durable and comfortable for long shifts.',
         features: ['Durable cotton blend', 'Reinforced knees', 'Multiple tool pockets', 'Breathable'],
         price: 1800,
@@ -138,7 +146,7 @@ const seedData = async () => {
       },
       {
         name: 'Reflective Safety Vest - Mesh',
-        category: 'Safety Vests',
+        category: categoryMap['Safety Vests'],
         description: 'Lightweight mesh safety vest ideal for hot weather conditions with excellent breathability. Perfect for summer work environments.',
         features: ['Ultra-lightweight', 'Mesh construction', 'Hi-vis reflective strips', 'Cool and comfortable'],
         price: 350,
@@ -154,7 +162,7 @@ const seedData = async () => {
       },
       {
         name: 'Winter Safety Parka',
-        category: 'Safety Jackets',
+        category: categoryMap['Safety Jackets'],
         description: 'Insulated winter parka with high-visibility features for cold weather operations. Keeps workers warm and visible.',
         features: ['Heavy insulation', 'Wind and water resistant', '360° reflective tape', 'Fleece lining'],
         price: 2500,
@@ -170,7 +178,7 @@ const seedData = async () => {
       },
       {
         name: 'Flame Resistant Coverall',
-        category: 'Coveralls',
+        category: categoryMap['Coveralls'],
         description: 'FR-rated coverall for high-risk environments requiring flame protection. NFPA 2112 certified for maximum safety.',
         features: ['NFPA 2112 certified', 'Arc flash protection', 'Reflective trim', 'Flame resistant'],
         price: 3200,
@@ -186,7 +194,7 @@ const seedData = async () => {
       },
       {
         name: 'Class 3 Safety Vest',
-        category: 'Safety Vests',
+        category: categoryMap['Safety Vests'],
         description: 'High-visibility Class 3 safety vest with enhanced visibility features. Meets highest safety standards for high-risk areas.',
         features: ['Class 3 certification', 'Enhanced visibility', 'Durable construction', 'Multiple sizes'],
         price: 650,
@@ -202,7 +210,7 @@ const seedData = async () => {
       },
       {
         name: 'Rain Safety Jacket',
-        category: 'Safety Jackets',
+        category: categoryMap['Safety Jackets'],
         description: 'Waterproof rain safety jacket with high-visibility features. Perfect for monsoon and wet weather conditions.',
         features: ['100% Waterproof', 'Breathable membrane', 'Reflective strips', 'Adjustable cuffs'],
         price: 1500,
