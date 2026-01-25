@@ -110,7 +110,7 @@ const Header = () => {
                 </Link>
 
                 <Link
-                  to="/shivam-hosiery"
+                  to="https://shivam-livid.vercel.app/"
                   className={`text-white no-underline transition hover:opacity-80 ${location.pathname === '/shivam-hosiery' ? 'font-bold underline' : ''}`}
                 >
                   Visit Shivam Hosiery
